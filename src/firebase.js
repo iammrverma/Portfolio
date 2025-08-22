@@ -155,67 +155,49 @@ export const fetchWithCache = async (
 
 export const getProjects = async () => {
   const startTime = performance.now(); // Start time
+  const { data, fromCache} = await fetchWithCache(
+    "projects",
+    () => fetchProjects(),
+    60 * 60 * 1000
+  );
 
-  const cachedProjects = localStorage.getItem("projects");
-  const storedTimestamp = localStorage.getItem("projectsTimestamp");
-  const currentTimestamp = createTimestamp();
-
-  // Check if cached data is still valid
-  if (cachedProjects && storedTimestamp === currentTimestamp) {
-    const endTime = performance.now(); // End time
-    return {
-      projects: JSON.parse(cachedProjects),
-      source: "local",
-      time: (endTime - startTime).toFixed(2) + "ms",
-    };
-  }
-
-  // Fetch fresh data if timestamp doesn't match or data is missing
-  const projects = await fetchProjects();
-
-  // Update localStorage
-  localStorage.setItem("projects", JSON.stringify(projects));
-  localStorage.setItem("projectsTimestamp", currentTimestamp);
-
-  // return projects;
-  const endTime = performance.now(); // End time
+  // Converting firestore timestamps to ISO strings
+  const normalizedData = Array.isArray(data)
+    ? data.map((item) =>
+        item.timestamp?.toDate
+          ? { ...item, timestamp: item.timestamp.toDate().toISOString() }
+          : item
+      )
+    : data?.timestamp?.toDate
+    ? { ...data, timestamp: data.timestamp.toDate().toISOString() }
+    : data;
+  
   return {
-    projects,
-    source: "cloud",
-    time: (endTime - startTime).toFixed(2) + "ms",
+    data: normalizedData,
+    source: fromCache ? "local" : "cloud",
+    time: (performance.now() - startTime).toFixed(2) + "ms",
   };
 };
 
 export const getSaas = async () => {
   const startTime = performance.now(); // Start time
+  const { data, fromCache } = await fetchWithCache("saas", () => fetchSaas(), 60 * 60 * 1000);
 
-  const cachedSaas = localStorage.getItem("saas");
-  const saasTimestamp = localStorage.getItem("saasTimestamp");
-  const currentTimestamp = createTimestamp();
-
-  // Check if cached data is still valid
-  if (cachedSaas && saasTimestamp === currentTimestamp) {
-    const endTime = performance.now(); // End time
-    return {
-      saas: JSON.parse(cachedSaas),
-      source: "local",
-      time: (endTime - startTime).toFixed(2) + "ms",
-    };
-  }
-
-  // Fetch fresh data if timestamp doesn't match or data is missing
-  const saas = await fetchSaas();
-
-  // Update localStorage
-  localStorage.setItem("saas", JSON.stringify(saas));
-  localStorage.setItem("saasTimestamp", currentTimestamp);
-
-  // return projects;
-  const endTime = performance.now(); // End time
+    // Converting firestore timestamps to ISO strings
+  const normalizedData = Array.isArray(data)
+    ? data.map((item) =>
+        item.timestamp?.toDate
+          ? { ...item, timestamp: item.timestamp.toDate().toISOString() }
+          : item
+      )
+    : data?.timestamp?.toDate
+    ? { ...data, timestamp: data.timestamp.toDate().toISOString() }
+    : data;
+  
   return {
-    saas,
-    source: "cloud",
-    time: (endTime - startTime).toFixed(2) + "ms",
+    data: normalizedData,
+    source: fromCache ? "local" : "cloud",
+    time: (performance.now() - startTime).toFixed(2) + "ms",
   };
 };
 
