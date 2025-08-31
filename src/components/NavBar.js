@@ -82,12 +82,12 @@ const NavBar = () => {
       {/* desktop menu */}
       <div className="w-full flex justify-between items-center lg:hidden">
         <nav>
-          <CustomLink href="/" title={"Home"} className="mr-4" />
-          <CustomLink href="/about" title={"About"} className="mx-4" />
-          <CustomLink href="/projects" title={"Projects"} className="mx-4" />
-          <CustomLink href="/articles" title={"Articles"} className="mx-4" />
-          <CustomLink href="/saas" title={"SaaS"} className="mx-4" />
-          <CustomLink href="/digipin" title={"DigiPin"} className="mx-4" />
+          <CustomLink href="/" title={"Home"} className="mr-3" />
+          <CustomLink href="/about" title={"About"} className="mr-3" />
+          <CustomLink href="/projects" title={"Projects"} className="mr-3" />
+          <CustomLink href="/articles" title={"Articles"} className="mr-3" />
+          <CustomLink href="/saas" title={"SaaS"} className="mr-3" />
+          <CustomLink href="/digipin" title={"DigiPin"} className="mr-3" />
         </nav>
 
         <nav className="flex items-center justify-center flex-wrap">
@@ -204,7 +204,7 @@ bg-dark/90 dark:bg-light/75 rounded-lg backdrop-blur-md py-32"
         </motion.div>
       ) : null}
 
-      <div className="absolute left-[50%] top-2 translate-x-[-50%] ">
+      <div className="absolute left-[50%] top-6 translate-x-[-50%] ">
         <Logo />
       </div>
     </header>
