@@ -1,4 +1,4 @@
-import { getFirestore, collection, getDocs, addDoc, serverTimestamp, setDoc, doc, getDoc, } from "firebase/firestore";
+import { getFirestore, collection, getDocs, addDoc, serverTimestamp, setDoc, doc, getDoc, writeBatch } from "firebase/firestore";
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
@@ -328,6 +328,7 @@ const addArticle = async (slug, content) => {
   return slug;
 };
 
+
 export const createArticle = async (articleMeta, content) => {
   const auth = getAuth();
   if (!auth.currentUser) {
@@ -350,20 +351,19 @@ export const createArticle = async (articleMeta, content) => {
   let finalSlug = baseSlug;
   let counter = 1;
 
-  const checkSlugAvailability = async (slug) => {
-    const docRef = doc(db, "articlesMeta", slug);
-    const docSnap = await getDoc(docRef);
-    return !docSnap.exists();
-  };
-
   while (!(await checkSlugAvailability(finalSlug))) {
-    finalSlug = `${baseSlug}-${counter}`;
-    counter++;
+    finalSlug = `${baseSlug}-${counter++}`;
   }
 
+  const batch = writeBatch(db);
+  const metaRef = doc(db, "articlesMeta", finalSlug);
+  const articleRef = doc(db, "articles", finalSlug);
+
+  batch.set(metaRef, { ...articleMeta, slug: finalSlug, timestamp: serverTimestamp() });
+  batch.set(articleRef, { slug: finalSlug, content, timestamp: serverTimestamp() });
+
   try {
-    await addArticleMeta(finalSlug, articleMeta);
-    await addArticle(finalSlug, content);
+    await batch.commit();
     return finalSlug;
   } catch (e) {
     console.error("Error creating article:", e);
