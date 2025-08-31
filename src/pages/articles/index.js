@@ -17,32 +17,36 @@ const MovingImg = ({ title, img, link }) => {
   const imgRef = useRef(null);
 
   function handleMouse(event) {
-    imgRef.current.style.display = "inline-block";
-    x.set(event.pageX);
-    y.set(-10);
+    if (imgRef.current) {
+      imgRef.current.style.display = "inline-block";
+      x.set(event.pageX);
+      y.set(-10);
+    }
   }
-  function handleMouseLeave(event) {
-    imgRef.current.style.display = "none";
-    x.set(0);
-    y.set(0);
+
+  function handleMouseLeave() {
+    if (imgRef.current) {
+      imgRef.current.style.display = "none";
+      x.set(0);
+      y.set(0);
+    }
   }
+
   return (
     <Link
       href={link}
       target="_blank"
       onMouseMove={handleMouse}
       onMouseLeave={handleMouseLeave}
+      className="relative"
     >
       <h2 className="capitalize text-xl font-semibold hover:underline">
         {title}
       </h2>
       <motion.div
-        style={{
-          translateX: x,
-          translateY: y,
-        }}
-        className="absolute z-20"
         ref={imgRef}
+        style={{ translateX: x, translateY: y, display: "none" }} // 👈 hide by default
+        className="absolute z-20 pointer-events-none"
       >
         <Image
           src={img}
