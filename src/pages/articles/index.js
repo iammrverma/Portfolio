@@ -56,7 +56,7 @@ const MovingImg = ({ title, img, link }) => {
   );
 };
 
-const Article = ({ img, title, date, link }) => {
+const Article = ({ img, title, minRead, link }) => {
   return (
     <motion.li
       initial={{ y: 200 }}
@@ -66,20 +66,27 @@ const Article = ({ img, title, date, link }) => {
     >
       <MovingImg title={title} img={img} link={link} />
       <span className="text-primary dark:text-primaryDark font-semibold pl-4 sm:self-start sm:pl-0 xs:text-sm">
-        {date}
+        {minRead} min read
       </span>
     </motion.li>
   );
 };
 
-const FeaturedArticle = ({ img, title, time, summary, link }) => {
+const FeaturedArticle = ({
+  img,
+  title,
+  minRead,
+  summary,
+  link,
+  datePosted,
+}) => {
   return (
     <li className="col-span-1 w-full p-4 bg-light dark:bg-dark border border-solid border-dark dark:border-light rounded-2xl relative">
       <div className="absolute top-0 -right-3 -z-10 w-[101%] h-[103%] rounded-[2rem] bg-dark dark:bg-light rounded-br-3xl" />
       <Link
         href={link}
         target="_blank"
-        className="w-full inline-block cursor-pointer overflow-hidden rounded-lg "
+        className="w-full inline-block cursor-pointer overflow-hidden rounded-lg relative"
       >
         <FramerImage
           src={img}
@@ -88,6 +95,8 @@ const FeaturedArticle = ({ img, title, time, summary, link }) => {
           whileHover={{ scale: 1.05 }}
           transition={{ duration: 0.2 }}
           priority
+          width={400}
+          height={300}
           sizes="(max-width:768px) 100vw, (max-width: 1200px) 50vw, 50vw"
         />
       </Link>
@@ -96,15 +105,20 @@ const FeaturedArticle = ({ img, title, time, summary, link }) => {
           {title}
         </h2>
       </Link>
-      <p className="text-sm mb-2 dark:text-light">{summary}</p>
-      <span className="text-primary dark:text-primaryDark font-semibold ">
-        {time}
-      </span>
+      <p className="text-sm mb-2 text-dark/75 dark:text-light/75">{summary}</p>
+      <div className="flex justify-between">
+        <span className="text-primary dark:text-primaryDark font-semibold">
+          {minRead} min read
+        </span>
+        <span className="text-dark/75 dark:text-light/75">{datePosted}</span>
+      </div>
     </li>
   );
 };
 
 const articles = ({ data }) => {
+  const featuredArticles = data.filter((article) => article.isFeatured);
+  const articles = data.filter((article) => !article.isFeatured);
   return (
     <>
       <Head>
@@ -121,57 +135,56 @@ const articles = ({ data }) => {
             text="words can change the world!"
             className="mb-16 lg:!text-7xl sm:mb-8 sm:!text-6xl xs:!text-4xl"
           />
-          {/* <ul className="grid grid-cols-2 gap-16 lg:gap-8 md:grid-cols-1 md:gap-y-16">
-            <FeaturedArticle
-              time={"9 min"}
-              summary={
-                "Learn how to build a custom pagination component in ReactJS from scratch. Follow this step-by-step guide to integrate Pagination component in your ReactJS project."
-              }
-              title={
-                "Build A Custom Pagination Component In Reactjs From Scratch"
-              }
-              link={"/"}
-              img={article1}
-            />
-            <FeaturedArticle
-              time={"9 min"}
-              summary={
-                "Learn how to build a custom pagination component in ReactJS from scratch. Follow this step-by-step guide to integrate Pagination component in your ReactJS project."
-              }
-              title={
-                "Build A Custom Pagination Component In Reactjs From Scratch"
-              }
-              link={"/"}
-              img={article2}
-            />
-          </ul> */}
+          {featuredArticles && featuredArticles.length > 0 && (
+            <ul className="grid grid-cols-2 gap-16 lg:gap-8 md:grid-cols-1 md:gap-y-16">
+              {featuredArticles.map((meta) => {
+                const {
+                  imageUrl,
+                  title,
+                  slug,
+                  minRead,
+                  description,
+                  timestamp,
+                } = meta;
+                if (!imageUrl || !title || !slug) {
+                  console.log("unworthy to render", meta.slug);
+                  return null;
+                }
+                const formattedDate = new Date(timestamp)
+                  .toISOString()
+                  .split("T")[0];
+                return (
+                  <FeaturedArticle
+                    key={slug}
+                    minRead={minRead}
+                    summary={description}
+                    title={title}
+                    link={"articles/" + slug}
+                    img={imageUrl}
+                    datePosted={formattedDate}
+                  />
+                );
+              })}
+            </ul>
+          )}
           <h2 className="font-bold text-4xl w-full text-center my-16 mt-32">
             All Articles
           </h2>
-          {data && data.length > 0 && (
+          {articles && articles.length > 0 && (
             <div className="flex flex-col justify-center">
               <ul>
-                {data.map((meta) => {
-                  const { imageUrl, title, slug, timestamp } = meta;
+                {articles.map((meta) => {
+                  const { imageUrl, title, slug, minRead } = meta;
                   if (!imageUrl || !title || !slug) {
                     console.log("unworthy to render", meta.slug);
                     return null;
                   }
-                  // Convert ISO timestamp to "MMM, YYYY"
-                  const formattedDate = new Date(timestamp).toLocaleDateString(
-                    "en-US",
-                    {
-                      day: "2-digit",
-                      month: "short",
-                      year: "numeric",
-                    }
-                  );
                   return (
                     <Article
                       key={slug}
                       img={imageUrl}
                       title={title}
-                      date={formattedDate}
+                      minRead={minRead}
                       link={"articles/" + slug}
                     />
                   );
