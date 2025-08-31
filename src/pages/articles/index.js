@@ -152,17 +152,26 @@ const articles = ({ data }) => {
             <div className="flex flex-col justify-center">
               <ul>
                 {data.map((meta) => {
-                  const { imageUrl, title, slug } = meta;
+                  const { imageUrl, title, slug, timestamp } = meta;
                   if (!imageUrl || !title || !slug) {
                     console.log("unworthy to render", meta.slug);
                     return null;
                   }
+                  // Convert ISO timestamp to "MMM, YYYY"
+                  const formattedDate = new Date(timestamp).toLocaleDateString(
+                    "en-US",
+                    {
+                      day: "2-digit",
+                      month: "short",
+                      year: "numeric",
+                    }
+                  );
                   return (
                     <Article
                       key={slug}
                       img={imageUrl}
                       title={title}
-                      date={""}
+                      date={formattedDate}
                       link={"articles/" + slug}
                     />
                   );
