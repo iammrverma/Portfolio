@@ -1,13 +1,33 @@
 import TransitionEffect from "@/components/TransitionEffect";
+import TransitionEffect from "@/components/TransitionEffect";
 import AnimatedText from "@/components/AnimatedText";
+import { ProjectCard } from "@/components/Card";
 import { ProjectCard } from "@/components/Card";
 import Layout from "@/components/Layout";
 import { getProjects } from "@/firebase";
+import { getProjects } from "@/firebase";
 import Head from "next/head";
-import React from "react";
 
 
-const Projects = ({ data }) => {
+const Projects = () => { 
+  const [projects, setProjects] = useState([]);
+  const [source, setSource] = useState("");
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const { projects, source, time } = await getProjects();
+        console.log(projects);
+        setProjects(projects);
+        setSource(source);
+        setTime(time);
+      } catch (error) {
+        console.error("Error fetching projects:", error);
+      }
+    };
+
+    fetchData();
+  }, []);
   return (
     <>
       <Head>

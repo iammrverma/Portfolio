@@ -1,7 +1,10 @@
 import TransitionEffect from "@/components/TransitionEffect";
+import TransitionEffect from "@/components/TransitionEffect";
 import AnimatedText from "@/components/AnimatedText";
 import { SaasCard } from "@/components/Card";
+import { SaasCard } from "@/components/Card";
 import Layout from "@/components/Layout";
+import { getSaas } from "@/firebase";
 import { getSaas } from "@/firebase";
 import Head from "next/head";
 import React from "react";

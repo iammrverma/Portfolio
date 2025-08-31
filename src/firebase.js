@@ -155,6 +155,7 @@ export const addSaas = async (saas) => {
     !Array.isArray(saas.images) ||
     saas.images.length !== 1 ||
     !Array.isArray(saas.features) ||
+    saas.features.length === 0 ||
     saas.features.length === 0
   ) {
     console.error("Missing required fields for saas");
