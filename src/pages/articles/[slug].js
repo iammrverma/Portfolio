@@ -9,7 +9,7 @@ import Link from "next/link";
 import Head from "next/head";
 
 
-export default function ArticlePage({ article, meta }) {
+export default function ArticlePage({ data, meta }) {
   const router = useRouter();
   const title = meta?.title
     ? `${meta.title} | Article By iammrverma`
@@ -18,7 +18,7 @@ export default function ArticlePage({ article, meta }) {
     return <p>Loading...</p>;
   }
 
-  if (!article) {
+  if (!data) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen text-center">
         <h1 className="text-3xl font-bold">404 - Article Not Found</h1>
@@ -35,7 +35,7 @@ export default function ArticlePage({ article, meta }) {
         <title>{title}</title>
         <meta
           name="description"
-          content={meta.description || article.content.slice(0, 150)}
+          content={meta.description || data.content.slice(0, 150)}
         />
 
         {/* Open Graph */}
@@ -77,7 +77,7 @@ export default function ArticlePage({ article, meta }) {
             </div>
             <div className="flex gap-2">
               <span>
-                Posted on: {new Date(article.timestamp).toLocaleDateString()}
+                Posted on: {new Date(data.timestamp).toLocaleDateString()}
               </span>
               |<span>{meta.minRead} Min Read</span>
             </div>
@@ -100,7 +100,7 @@ export default function ArticlePage({ article, meta }) {
           {/* Article Content */}
           <article className="prose prose-lg dark:prose-invert max-w-none prose-headings:font-bold prose-img:rounded-xl prose-img:shadow-lg mb-4">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>
-              {article.content}
+              {data.content}
             </ReactMarkdown>
           </article>
           <hr />
@@ -119,9 +119,9 @@ export default function ArticlePage({ article, meta }) {
             "@context": "https://schema.org",
             "@type": "BlogPosting",
             headline: meta.title,
-            description: meta.description || article.content.slice(0, 160),
+            description: meta.description || data.content.slice(0, 160),
             image: meta.imageUrl,
-            datePublished: new Date(article.timestamp).toISOString(),
+            datePublished: new Date(data.timestamp).toISOString(),
             author: { "@type": "Person", name: "iammrverma" },
             publisher: {
               "@type": "Organization",
@@ -142,14 +142,14 @@ export default function ArticlePage({ article, meta }) {
 // SSR
 export async function getServerSideProps({ params }) {
   const { slug } = params;
-  const { data: article, source, time } = await getArticle(slug);
-  const { data } = await getArticlesMeta(slug);
+  const data = await getArticle(slug);
+  const meta = await getArticlesMeta(slug);
 
-  if (!article) {
+  if (!data) {
     return { notFound: true };
   }
 
   return {
-    props: { article, source, time, meta: data },
+    props: { data, meta },
   };
 }

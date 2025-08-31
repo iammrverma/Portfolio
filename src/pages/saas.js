@@ -7,7 +7,7 @@ import Head from "next/head";
 import React from "react";
 
 
-const Saas = ({ saas, source, time }) => {
+const Saas = ({ data }) => {
   return (
     <>
       <Head>
@@ -24,12 +24,9 @@ const Saas = ({ saas, source, time }) => {
             text="I Serve Softwares, Don't sell them"
             className="mb-16 lg:!text-7xl sm:mb-8 sm:!text-6xl xs:!text-4xl"
           />
-          {saas && time && source && saas.length > 0 && (
+          {data && data.length > 0 && (
             <div className="flex flex-col items-center justify-center">
-              <h2 className="w-[60vw] mb-4 sm:w-[80vw] text-lg text-right text-dark/75 dark:text-light/75">
-                {`From ${source} storage in ${time}`}
-              </h2>
-              {saas.map((saas, index) => (
+              {data.map((saas, index) => (
                 <div
                   key={index}
                   className="w-[60vw] mb-32 sm:w-[80vw] md:mb-24"
@@ -55,11 +52,11 @@ const Saas = ({ saas, source, time }) => {
 
 export async function getServerSideProps() {
   try {
-    const { data, source, time } = await getSaas();
-    return { props: { saas: data, source, time } };
+    const data = await getSaas();
+    return { props: { data } };
   } catch (e) {
     console.error("Error fetching saas", e);
-    return { props: { saas: [], source: "", time: "" } };
+    return { props: { data: [] } };
   }
 }
 

@@ -104,14 +104,14 @@ const FeaturedArticle = ({ img, title, time, summary, link }) => {
   );
 };
 
-const articles = ({ articlesMeta, source, time }) => {
+const articles = ({ data }) => {
   return (
     <>
       <Head>
         <title>Articles By iammrverma</title>
         <meta
           name="description"
-          content={`Read ${articlesMeta.length} insightful articles on web development, React, Tech, Firebase, and more. Updated regularly with fresh content by iammrverma.`}
+          content={`Read ${data.length} insightful articles on web development, React, Tech, Firebase, and more. Updated regularly with fresh content by iammrverma.`}
         />
       </Head>
       <TransitionEffect />
@@ -148,13 +148,10 @@ const articles = ({ articlesMeta, source, time }) => {
           <h2 className="font-bold text-4xl w-full text-center my-16 mt-32">
             All Articles
           </h2>
-          {articlesMeta && time && source && articlesMeta.length > 0 && (
+          {data && data.length > 0 && (
             <div className="flex flex-col justify-center">
-              <h2 className="w-full mb-4 sm:w-[80vw] text-lg text-right text-dark/75 dark:text-light/75">
-                {`From ${source} storage in ${time}`}
-              </h2>
               <ul>
-                {articlesMeta.map((meta) => {
+                {data.map((meta) => {
                   const { imageUrl, title, slug } = meta;
                   if (!imageUrl || !title || !slug) {
                     console.log("unworthy to render", meta.slug);
@@ -182,7 +179,7 @@ const articles = ({ articlesMeta, source, time }) => {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "ItemList",
-            itemListElement: articlesMeta.map((meta, i) => ({
+            itemListElement: data.map((meta, i) => ({
               "@type": "ListItem",
               position: i + 1,
               url: `https://iamrverma.tech/articles/${meta.slug}`,
@@ -197,11 +194,11 @@ const articles = ({ articlesMeta, source, time }) => {
 
 export async function getServerSideProps() {
   try {
-    const { data, source, time } = await getArticlesMeta();
-    return { props: { articlesMeta: data, source, time } };
+    const data = await getArticlesMeta();
+    return { props: { data } };
   } catch (e) {
     console.log("Error fetching Articles Meta", e);
-    return { props: { articlesMeta: [], source: "", time: "" } };
+    return { props: { data: [] } };
   }
 }
 

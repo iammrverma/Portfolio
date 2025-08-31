@@ -7,7 +7,7 @@ import Head from "next/head";
 import React from "react";
 
 
-const Projects = ({ projects, source, time }) => {
+const Projects = ({ data }) => {
   return (
     <>
       <Head>
@@ -21,13 +21,10 @@ const Projects = ({ projects, source, time }) => {
             text="Imagination Trumps Knowledge!"
             className="mb-16 lg:!text-7xl sm:mb-8 sm:!text-6xl xs:!text-4xl"
           />
-          {projects && time && source && projects.length > 0 && (
+          {data && data.length > 0 && (
             <>
               <div className="flex flex-col items-center justify-center">
-                <h2 className="w-[60vw] mb-4 sm:w-[80vw] text-lg text-right text-dark/75 dark:text-light/75">
-                  {`From ${source} storage in ${time}`}
-                </h2>
-                {projects.map((project, index) => (
+                {data.map((project, index) => (
                   <div
                     key={index}
                     className="w-[60vw] mb-32 sm:w-[80vw] md:mb-24"
@@ -54,11 +51,11 @@ const Projects = ({ projects, source, time }) => {
 
 export async function getServerSideProps() {
   try {
-    const { data, source, time } = await getProjects();
-    return { props: { projects: data, source, time } };
+    const data = await getProjects();
+    return { props: { data } };
   } catch (e) {
     console.error("Error fetching Projects", e);
-    return { props: { projects: [], source: "", time: "" } };
+    return { props: { data: [] } };
   }
 }
 
