@@ -1,4 +1,4 @@
-import { getFirestore, collection, getDocs, addDoc, serverTimestamp, setDoc, doc, getDoc, updateDoc, deleteDoc, } from "firebase/firestore";
+import { getFirestore, collection, getDocs, addDoc, serverTimestamp, setDoc, doc, getDoc, updateDoc, deleteDoc, writeBatch, } from "firebase/firestore";
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
@@ -41,6 +41,12 @@ const normalizeTimestamps = (data) => {
   }
   return data;
 };
+
+const checkSlugAvailability = async (slug) => {
+  const snap = await getDoc(doc(db, "articlesMeta", slug));
+  return !snap.exists();
+};
+
 
 //
 // 🔹 FETCHERS (READ)
@@ -163,6 +169,48 @@ export const addSaas = async (saas) => {
     return ref.id;
   } catch (e) {
     console.error("Error adding saas:", e);
+    return null;
+  }
+};
+
+export const createArticle = async (articleMeta, content) => {
+  const auth = getAuth();
+  if (!auth.currentUser) {
+    console.error("User not logged in");
+    return null;
+  }
+
+  if (
+    !articleMeta.description ||
+    !articleMeta.title ||
+    !Array.isArray(articleMeta.tags) ||
+    articleMeta.tags.length === 0 ||
+    !content
+  ) {
+    console.error("Missing required fields", articleMeta);
+    return null;
+  }
+
+  const baseSlug = generateSlug(articleMeta.title);
+  let finalSlug = baseSlug;
+  let counter = 1;
+
+  while (!(await checkSlugAvailability(finalSlug))) {
+    finalSlug = `${baseSlug}-${counter++}`;
+  }
+
+  const batch = writeBatch(db);
+  const metaRef = doc(db, "articlesMeta", finalSlug);
+  const articleRef = doc(db, "articles", finalSlug);
+
+  batch.set(metaRef, { ...articleMeta, slug: finalSlug, timestamp: serverTimestamp() });
+  batch.set(articleRef, { slug: finalSlug, content, timestamp: serverTimestamp() });
+
+  try {
+    await batch.commit();
+    return finalSlug;
+  } catch (e) {
+    console.error("Error creating article:", e);
     return null;
   }
 };
