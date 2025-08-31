@@ -45,7 +45,7 @@ const MovingImg = ({ title, img, link }) => {
       </h2>
       <motion.div
         ref={imgRef}
-        style={{ translateX: x, translateY: y, display: "none" }} // 👈 hide by default
+        style={{ translateX: x, translateY: y, display: "none" }}
         className="absolute z-20 pointer-events-none"
       >
         <Image
@@ -126,7 +126,7 @@ const articles = ({ data }) => {
   return (
     <>
       <Head>
-        <title>Articles By iammrverma</title>
+        <title>Articles By Iammrverma</title>
         <meta
           name="description"
           content={`Read ${data.length} insightful articles on web development, React, Tech, Firebase, and more. Updated regularly with fresh content by iammrverma.`}

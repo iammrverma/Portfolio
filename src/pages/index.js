@@ -1,19 +1,21 @@
-import Layout from "@/components/Layout";
-import Head from "next/head";
-import Image from "next/image";
-import profilePic from "../../public/images/profile/developer-pic-1.png";
-import lightBulb from "../../public/images/svgs/miscellaneous_icons_1.svg";
-import AnimatedText from "@/components/AnimatedText";
-import Link from "next/link";
-import { LinkArrow } from "@/components/Icons";
-import HireMe from "@/components/HireMe";
 import TransitionEffect from "@/components/TransitionEffect";
+import AnimatedText from "@/components/AnimatedText";
+import { LinkArrow } from "@/components/Icons";
+import Layout from "@/components/Layout";
+import HireMe from "@/components/HireMe";
+import Image from "next/image";
+import Link from "next/link";
+import Head from "next/head";
+
+import lightBulb from "../../public/images/svgs/miscellaneous_icons_1.svg";
+import profilePic from "../../public/images/profile/developer-pic-1.png";
+
 
 export default function Home() {
   return (
     <>
       <Head>
-        <title>iammeverma | Raj Verma</title>
+        <title>Iammrverma</title>
         <meta name="description" content="Welcome to iammrverma.tech, the personal portfolio site of Raj Verma, digitally known as iammrverma. Explore my projects, blogs, and achievements, and connect with me for collaboration and ideas." />
 
       </Head>

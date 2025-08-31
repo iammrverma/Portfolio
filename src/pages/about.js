@@ -41,7 +41,7 @@ const about = () => {
   return (
     <>
       <Head>
-        <title>Raj Verma | About page</title>
+        <title>About Iammrverma</title>
         <meta name="description" content={aboutData.metaDescription} />
       </Head>
       <TransitionEffect />
