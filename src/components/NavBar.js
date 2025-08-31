@@ -85,7 +85,7 @@ const NavBar = () => {
           <CustomLink href="/" title={"Home"} className="mr-4" />
           <CustomLink href="/about" title={"About"} className="mx-4" />
           <CustomLink href="/projects" title={"Projects"} className="mx-4" />
-          {/* <CustomLink href="/articles" title={"Articles"} className="mx-4" /> */}
+          <CustomLink href="/articles" title={"Articles"} className="mx-4" />
           <CustomLink href="/saas" title={"SaaS"} className="mx-4" />
           <CustomLink href="/digipin" title={"DigiPin"} className="mx-4" />
         </nav>
@@ -154,7 +154,7 @@ bg-dark/90 dark:bg-light/75 rounded-lg backdrop-blur-md py-32"
               title={"Projects"}
               toggle={handleClick}
             />
-            {/* <CustomMobileLink href='/articles' title='Articles' toggle={handleClick}/> */}
+            <CustomMobileLink href='/articles' title='Articles' toggle={handleClick}/>
             <CustomMobileLink href="/saas" title="SaaS" toggle={handleClick} />
             <CustomMobileLink href="/digipin" title="DigiPin" toggle={handleClick} />
           </nav>
