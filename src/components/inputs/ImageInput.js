@@ -61,7 +61,7 @@ const ImageInput = ({ images, setImages, max }) => {
         {/* Render uploaded images */}
         {images.map((img, index) => (
           <div
-            key={index}
+            key={img}
             className="relative w-24 h-24 rounded-lg overflow-hidden border border-gray-300"
           >
             <img

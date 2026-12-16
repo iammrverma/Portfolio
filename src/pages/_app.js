@@ -15,16 +15,18 @@ const montserrat = Montserrat({
   variable: "--font-mont",
 });
 
+const isProd = process.env.NODE_ENV === "production";
+const GA_ID = "G-BCSZBY3J2P";
+
 export default function App({ Component, pageProps }) {
   const router = useRouter();
-  const isProd = process.env.NODE_ENV === "production";
 
   useEffect(() => {
-    if (!isProd) return; 
+    if (!isProd) return;
     const handleRouteChange = (url) => {
-      window.gtag("config", "G-BCSZBY3J2P", {
-        page_path: url,
-      });
+      // gtag loads async; skip if it hasn't arrived yet (or was blocked).
+      if (typeof window.gtag !== "function") return;
+      window.gtag("config", GA_ID, { page_path: url });
     };
     router.events.on("routeChangeComplete", handleRouteChange);
     return () => {
@@ -44,7 +46,7 @@ export default function App({ Component, pageProps }) {
           {/* Google Analytics Script */}
           <Script
             async
-            src={`https://www.googletagmanager.com/gtag/js?id=G-BCSZBY3J2P`}
+            src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
           />
           <Script
             id="google-analytics"
@@ -54,7 +56,7 @@ export default function App({ Component, pageProps }) {
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-BCSZBY3J2P');
+            gtag('config', '${GA_ID}');
           `,
             }}
           />

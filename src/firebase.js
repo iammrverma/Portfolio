@@ -42,6 +42,14 @@ const normalizeTimestamps = (data) => {
   return data;
 };
 
+const requireAuth = (action) => {
+  if (!auth.currentUser) {
+    console.error(`User not logged in: cannot ${action}`);
+    return false;
+  }
+  return true;
+};
+
 const checkSlugAvailability = async (slug) => {
   const snap = await getDoc(doc(db, "articlesMeta", slug));
   return !snap.exists();
@@ -155,7 +163,6 @@ export const addSaas = async (saas) => {
     !Array.isArray(saas.images) ||
     saas.images.length !== 1 ||
     !Array.isArray(saas.features) ||
-    saas.features.length === 0 ||
     saas.features.length === 0
   ) {
     console.error("Missing required fields for saas");
@@ -175,7 +182,6 @@ export const addSaas = async (saas) => {
 };
 
 export const createArticle = async (articleMeta, content) => {
-  const auth = getAuth();
   if (!auth.currentUser) {
     console.error("User not logged in");
     return null;
@@ -220,6 +226,7 @@ export const createArticle = async (articleMeta, content) => {
 // 🔹 UPDATE
 //
 export const updateProject = async (id, data) => {
+  if (!requireAuth("update project")) return false;
   try {
     const ref = doc(db, "projects", id);
     await updateDoc(ref, { ...data, updatedAt: serverTimestamp() });
@@ -231,6 +238,7 @@ export const updateProject = async (id, data) => {
 };
 
 export const updateSaas = async (id, data) => {
+  if (!requireAuth("update saas")) return false;
   try {
     const ref = doc(db, "saas", id);
     await updateDoc(ref, { ...data, updatedAt: serverTimestamp() });
@@ -242,6 +250,7 @@ export const updateSaas = async (id, data) => {
 };
 
 export const updateArticle = async (slug, data) => {
+  if (!requireAuth("update article")) return false;
   try {
     const ref = doc(db, "articles", slug);
     await updateDoc(ref, { ...data, updatedAt: serverTimestamp() });
@@ -253,6 +262,7 @@ export const updateArticle = async (slug, data) => {
 };
 
 export const updateArticleMeta = async (slug, data) => {
+  if (!requireAuth("update articleMeta")) return false;
   try {
     const ref = doc(db, "articlesMeta", slug);
     await updateDoc(ref, { ...data, updatedAt: serverTimestamp() });
@@ -267,6 +277,7 @@ export const updateArticleMeta = async (slug, data) => {
 // 🔹 DELETE
 //
 export const deleteProject = async (id) => {
+  if (!requireAuth("delete project")) return false;
   try {
     await deleteDoc(doc(db, "projects", id));
     return true;
@@ -277,6 +288,7 @@ export const deleteProject = async (id) => {
 };
 
 export const deleteSaas = async (id) => {
+  if (!requireAuth("delete saas")) return false;
   try {
     await deleteDoc(doc(db, "saas", id));
     return true;
@@ -287,6 +299,7 @@ export const deleteSaas = async (id) => {
 };
 
 export const deleteArticle = async (slug) => {
+  if (!requireAuth("delete article")) return false;
   try {
     await deleteDoc(doc(db, "articles", slug));
     return true;
@@ -297,6 +310,7 @@ export const deleteArticle = async (slug) => {
 };
 
 export const deleteArticleMeta = async (slug) => {
+  if (!requireAuth("delete articleMeta")) return false;
   try {
     await deleteDoc(doc(db, "articlesMeta", slug));
     return true;

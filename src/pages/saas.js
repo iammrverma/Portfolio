@@ -26,9 +26,9 @@ const Saas = ({ data }) => {
           />
           {data && data.length > 0 && (
             <div className="flex flex-col items-center justify-center">
-              {data.map((saas, index) => (
+              {data.map((saas) => (
                 <div
-                  key={index}
+                  key={saas.id}
                   className="w-[60vw] mb-32 sm:w-[80vw] md:mb-24"
                 >
                   <SaasCard

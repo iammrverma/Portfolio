@@ -55,7 +55,7 @@ const Admin = () => {
         <meta name="description" content={""} />
       </Head>
 
-      <main className="flex w-full flex-col items-center justtify-center ">
+      <main className="flex w-full flex-col items-center justify-center ">
         <Layout className="pt-16">
           {!user ? (
             <LoginForm

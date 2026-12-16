@@ -11,7 +11,9 @@ const Projects = ({ data }) => {
     <>
       <Head>
         <title>Projects By Iammrverma</title>
-        <meta content="Explore Raj Verma (iammrverma)'s Portfolio Projects. Each project exemplifies My Web Development Skills, creativity, and dedication to delivering high-quality work. Discover a diverse range of projects, including [React projects, Pure html css js projects, projects with backend, live projects and many more]. Get inspired and see how I can bring your ideas to life." />
+        <meta
+          name="description"
+          content="Explore Raj Verma (iammrverma)'s Portfolio Projects. Each project exemplifies My Web Development Skills, creativity, and dedication to delivering high-quality work. Discover a diverse range of projects, including [React projects, Pure html css js projects, projects with backend, live projects and many more]. Get inspired and see how I can bring your ideas to life." />
       </Head>
       <TransitionEffect />
       <main className="w-full mb-16 flex flex-col items-center justify-center dark:text-light">
@@ -23,9 +25,9 @@ const Projects = ({ data }) => {
           {data && data.length > 0 && (
             <>
               <div className="flex flex-col items-center justify-center">
-                {data.map((project, index) => (
+                {data.map((project) => (
                   <div
-                    key={index}
+                    key={project.id}
                     className="w-[60vw] mb-32 sm:w-[80vw] md:mb-24"
                   >
                     <ProjectCard
