@@ -55,7 +55,7 @@ export default function ArticlePage({ data, meta }) {
 
         <link
           rel="canonical"
-          href={`https://iamrverma.tech/articles/${meta.slug}`}
+          href={`https://iammrverma.com/articles/${meta.slug}`}
         />
       </Head>
 
@@ -129,7 +129,7 @@ export default function ArticlePage({ data, meta }) {
             },
             mainEntityOfPage: {
               "@type": "WebPage",
-              "@id": `https://iamrverma.tech/articles/${meta.slug}`,
+              "@id": `https://iammrverma.com/articles/${meta.slug}`,
             },
             keywords: meta.tags.join(", "),
           }),

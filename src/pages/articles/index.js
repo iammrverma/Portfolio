@@ -208,7 +208,7 @@ const articles = ({ data }) => {
             itemListElement: data.map((meta, i) => ({
               "@type": "ListItem",
               position: i + 1,
-              url: `https://iamrverma.tech/articles/${meta.slug}`,
+              url: `https://iammrverma.com/articles/${meta.slug}`,
               name: meta.title,
             })),
           }),
