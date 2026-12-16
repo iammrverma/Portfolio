@@ -1,38 +1,45 @@
-# Stunning Portfolio Website with Nextjs, Tailwind CSS and Framer-motion🌟
+# iammrverma.com
 
-![Github Followers](https://img.shields.io/github/followers/iammrverma.svg?style=social&label=Follow)&nbsp;&nbsp;<br />
+Personal portfolio of Raj Verma (iammrverma): projects, SaaS work, articles and a DigiPin lookup tool.
 
-This repository contains code for Portfolio website created using NextJs. <br />
+Live at https://iammrverma.com, deployed on Vercel.
 
-If you want to learn how to create it please follow below tutorial👇: <br />
-https://youtu.be/Yw7yWHigGKI <br />
-[![YouTube Video Views](https://img.shields.io/youtube/views/Yw7yWHigGKI?style=social)](https://youtu.be/Yw7yWHigGKI)<br />
+## Stack
 
+- [Next.js](https://nextjs.org/) (Pages Router)
+- [Tailwind CSS](https://tailwindcss.com/) with `@tailwindcss/typography`
+- [Framer Motion](https://www.framer.com/motion/)
+- [Firebase](https://firebase.google.com/): Firestore for content, Auth for the admin panel
+- [Cloudinary](https://cloudinary.com/) for image uploads
+- [react-markdown](https://github.com/remarkjs/react-markdown) + `remark-gfm` for articles
+- [digipinjs](https://www.npmjs.com/package/digipinjs) for the DigiPin page
 
-### Images of The Portfolio Website:
+## Pages
 
-![Nextjs Portfolio Website](https://github.com/codebucks27/Next.js-Developer-Portfolio-Starter-Code/blob/main/website%20images/home-light-desktop.png)
-![Nextjs Portfolio Website Dark Mode](https://github.com/codebucks27/Next.js-Developer-Portfolio-Starter-Code/blob/main/website%20images/home-dark-desktop.png)
-![Next.js Portfolio Website](https://github.com/codebucks27/Next.js-Developer-Portfolio-Starter-Code/blob/main/website%20images/about-light-desktop.png)
-![Next js Portfolio Website](https://github.com/codebucks27/Next.js-Developer-Portfolio-Starter-Code/blob/main/website%20images/projects-dark-desktop.png)
-![Portfolio Website In Next.js](https://github.com/codebucks27/Next.js-Developer-Portfolio-Starter-Code/blob/main/website%20images/articles-light-desktop.png)
-![Responsive Portfolio Website In Nextjs](https://github.com/codebucks27/Next.js-Developer-Portfolio-Starter-Code/blob/main/website%20images/about-light-mobile.png)
-![Responsive Portfolio Website In Next js](https://github.com/codebucks27/Next.js-Developer-Portfolio-Starter-Code/blob/main/website%20images/projects-light-mobile.png)
-![Mobile Responsive Portfolio Website In Next.js](https://github.com/codebucks27/Next.js-Developer-Portfolio-Starter-Code/blob/main/website%20images/articles-light-mobile.png)
+| Route | What it does |
+| --- | --- |
+| `/` | Home |
+| `/about` | Bio, skills, experience, education |
+| `/projects` | Projects, loaded from Firestore `projects` |
+| `/saas` | SaaS products, loaded from Firestore `saas` |
+| `/articles`, `/articles/[slug]` | Published articles from `articlesMeta` + `articles` |
+| `/digipin` | Get the DigiPin for your current location |
+| `/admin` | Sign in to add projects, SaaS items and articles |
+| `/sitemap.xml` | Generated per request, includes every published article |
 
+## Development
 
-### Resources Used in This Project
+```bash
+npm install
+npm run dev
+```
 
-- Profile image in the home page created by using https://www.midjourney.com/ tool.
-- Profile image in the about page by [Albert Dera](https://unsplash.com/@albertdera?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) 
-on [Unsplash](https://unsplash.com/photos/ILip77SbmOE?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText).
-- Fonts from https://fonts.google.com/ <br />
-- Icons from https://iconify.design/ <br />
-- LightBulb Svg from https://lukaszadam.com/illustrations <br />
+Analytics (Google Analytics, Microsoft Clarity) only load in production builds.
 
-### External Libraries used in this project:
+## Credits
 
-- [framer-motion](https://www.framer.com/motion/) <br />
-- [Tailwind css](https://tailwindcss.com/) <br />
+Originally based on the [Next.js Developer Portfolio Starter Code](https://github.com/codebucks27/Next.js-Developer-Portfolio-Starter-Code) by CodeBucks.
 
-
+- Fonts from https://fonts.google.com/
+- Icons from https://iconify.design/
+- Light bulb SVG from https://lukaszadam.com/illustrations

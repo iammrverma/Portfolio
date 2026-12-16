@@ -101,7 +101,9 @@ const DigipinFromCoords = ({ className }) => {
     }
   };
 
-  useEffect(() => callGetDigiPin(), []);
+  useEffect(() => {
+    callGetDigiPin();
+  }, []);
 
   return (
     <Card className={`flex-col items-stretch ${className}`}>
@@ -160,7 +162,7 @@ const digipin = () => {
           content="Use your GPS location to generate a unique Digipin instantly. No signup required."
         />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://iammrverma.tech/digipin" />
+        <meta property="og:url" content="https://iammrverma.com/digipin" />
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
@@ -174,7 +176,7 @@ const digipin = () => {
         />
 
         {/* Canonical */}
-        <link rel="canonical" href="https://iammrverma.tech/digipin" />
+        <link rel="canonical" href="https://iammrverma.com/digipin" />
       </Head>
 
       <TransitionEffect />

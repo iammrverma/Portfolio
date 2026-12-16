@@ -16,7 +16,7 @@ export default function Home() {
     <>
       <Head>
         <title>Iammrverma</title>
-        <meta name="description" content="Welcome to iammrverma.tech, the personal portfolio site of Raj Verma, digitally known as iammrverma. Explore my projects, blogs, and achievements, and connect with me for collaboration and ideas." />
+        <meta name="description" content="Welcome to iammrverma.com, the personal portfolio site of Raj Verma, digitally known as iammrverma. Explore my projects, blogs, and achievements, and connect with me for collaboration and ideas." />
 
       </Head>
       <TransitionEffect />
@@ -74,7 +74,7 @@ export default function Home() {
 
         <HireMe />
         <div className="absolute right-8 bottom-8 inline-block w-24 md:hidden">
-          <Image src={lightBulb} className="w-full h-auto" />
+          <Image src={lightBulb} alt="" className="w-full h-auto" />
         </div>
       </main>
     </>

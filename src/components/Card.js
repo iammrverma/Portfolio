@@ -138,9 +138,9 @@ export const ProjectCard = ({
         <div className="w-full h-[20%] flex absolute bottom-0 items-center justify-center p-1 dark:bg-light/0 backdrop-blur-[10px]">
           {images.map((img, index) => (
             <FramerImage
-              key={index}
+              key={img}
               src={img}
-              alt={index}
+              alt={`${title} screenshot ${index + 1}`}
               width={80}
               height={50}
               style={{ objectFit: "contain" }}
@@ -158,8 +158,8 @@ export const ProjectCard = ({
       <div className="w-1/2 flex flex-col items-start justify-between pl-6 lg:w-full lg:pl-0 lg:pt-6">
         <Title text={title} target={link} />
         <div className="flex flex-wrap items-center gap-2">
-          {skills.map((skill, index) => (
-            <Label key={index} text={skill} />
+          {skills.map((skill) => (
+            <Label key={skill} text={skill} />
           ))}
         </div>
         <p className="my-2 font-medium text-dark/75 dark:text-light/75 sm:text-sm">
@@ -203,8 +203,8 @@ export const SaasCard = ({
       <div className="mt-6 w-full flex flex-col items-start ">
         <Title text={title} target={link} />
         <div className="flex flex-wrap items-center gap-2">
-          {features.map((feature, index) => (
-            <Label key={index} text={feature} />
+          {features.map((feature) => (
+            <Label key={feature} text={feature} />
           ))}
         </div>
         <p className="my-4 font-medium text-dark/75 dark:text-light/75 sm:text-sm">

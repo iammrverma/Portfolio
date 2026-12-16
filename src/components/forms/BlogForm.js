@@ -1,4 +1,4 @@
-import React, { use, useEffect, useState } from "react";
+import React, { useState } from "react";
 import { createArticle } from "@/firebase";
 
 import ImageInput from "../inputs/ImageInput";
@@ -56,8 +56,14 @@ const BlogForm = () => {
         },
         content
       );
+      if (!slug) {
+        throw new Error("createArticle returned no slug");
+      }
       alert(`Article Saved ${slug}`);
       setArticleMeta(defaultArticleMeta);
+      setImages([]);
+      setTags([]);
+      setContent("");
     } catch (e) {
       console.error("Error creating Article", e);
       alert("Sorry, Failed to save article");

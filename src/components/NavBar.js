@@ -60,7 +60,7 @@ const NavBar = () => {
   return (
     <header className="w-full px-32 py-8 font-medium flex items-center justify-between dark:text-light z-10 lg:px-16 md:p-12 sm:p-8  sticky top-0 bg-light/95 dark:bg-dark/95 backdrop:blur">
       <button
-        className="flex-col justify-center items-center hidden lg:flex"
+        className="flex-col justify-center items-center hidden xl:flex"
         onClick={handleClick}
       >
         <span
@@ -80,7 +80,7 @@ const NavBar = () => {
         ></span>
       </button>
       {/* desktop menu */}
-      <div className="w-full flex justify-between items-center lg:hidden">
+      <div className="w-full flex justify-between items-center xl:hidden">
         <nav>
           <CustomLink href="/" title={"Home"} className="mr-3" />
           <CustomLink href="/about" title={"About"} className="mr-3" />
@@ -93,7 +93,8 @@ const NavBar = () => {
         <nav className="flex items-center justify-center flex-wrap">
           <motion.a
             href="https://twitter.com/_iammrverma"
-            target={"_balnk"}
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-6 mr-3"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.9 }}
@@ -102,7 +103,8 @@ const NavBar = () => {
           </motion.a>
           <motion.a
             href="https://github.com/iammrverma"
-            target={"_balnk"}
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-6 mx-3"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.9 }}
@@ -111,7 +113,8 @@ const NavBar = () => {
           </motion.a>
           <motion.a
             href="https://linkedin.com/in/iammrverma"
-            target={"_balnk"}
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-6 ml-3"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.9 }}
@@ -162,7 +165,8 @@ bg-dark/90 dark:bg-light/75 rounded-lg backdrop-blur-md py-32"
           <nav className="flex items-center justify-center flex-wrap mt-2">
             <motion.a
               href="https://twitter.com/_iammrverma"
-              target={"_balnk"}
+              target="_blank"
+            rel="noopener noreferrer"
               className="w-6 mr-3 sm:mx-1"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.9 }}
@@ -171,7 +175,8 @@ bg-dark/90 dark:bg-light/75 rounded-lg backdrop-blur-md py-32"
             </motion.a>
             <motion.a
               href="https://github.com/iammrverma"
-              target={"_balnk"}
+              target="_blank"
+            rel="noopener noreferrer"
               className="w-6 mx-3 sm:mx-1 bg-light dark:bg-dark rounded-full"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.9 }}
@@ -180,7 +185,8 @@ bg-dark/90 dark:bg-light/75 rounded-lg backdrop-blur-md py-32"
             </motion.a>
             <motion.a
               href="https://linkedin.com/in/iammrverma"
-              target={"_balnk"}
+              target="_blank"
+            rel="noopener noreferrer"
               className="w-6 ml-3 sm:mx-1"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.9 }}

@@ -55,7 +55,7 @@ export default function ArticlePage({ data, meta }) {
 
         <link
           rel="canonical"
-          href={`https://iamrverma.tech/articles/${meta.slug}`}
+          href={`https://iammrverma.com/articles/${meta.slug}`}
         />
       </Head>
 
@@ -66,9 +66,9 @@ export default function ArticlePage({ data, meta }) {
           <div className="text-dark/70 dark:text-light/70 text-sm mb-6 flex flex-wrap justify-between items-center gap-3">
             <div className="flex flex-wrap gap-2">
               <span>Tags: </span>
-              {meta.tags.map((tag, i) => (
+              {meta.tags.map((tag) => (
                 <span
-                  key={i}
+                  key={tag}
                   className="px-2 py-0.5 text-xs rounded-full bg-dark/10 dark:bg-light/10 text-dark dark:text-light"
                 >
                   #{tag}
@@ -129,7 +129,7 @@ export default function ArticlePage({ data, meta }) {
             },
             mainEntityOfPage: {
               "@type": "WebPage",
-              "@id": `https://iamrverma.tech/articles/${meta.slug}`,
+              "@id": `https://iammrverma.com/articles/${meta.slug}`,
             },
             keywords: meta.tags.join(", "),
           }),
@@ -142,9 +142,14 @@ export default function ArticlePage({ data, meta }) {
 // SSR
 export async function getServerSideProps({ params }) {
   const { slug } = params;
-  const data = await getArticle(slug);
+  // Meta is only returned for published articles (auth is never set on the
+  // server), so check it first and never serve the body of a draft.
   const meta = await getArticlesMeta(slug);
+  if (!meta) {
+    return { notFound: true };
+  }
 
+  const data = await getArticle(slug);
   if (!data) {
     return { notFound: true };
   }
