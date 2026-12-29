@@ -17,6 +17,7 @@ const montserrat = Montserrat({
 
 const isProd = process.env.NODE_ENV === "production";
 const GA_ID = "G-BCSZBY3J2P";
+const CF_BEACON_TOKEN = "82b9a6cc45e84d5ab13e0e86cfa3ba95";
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();
@@ -74,6 +75,15 @@ export default function App({ Component, pageProps }) {
             })(window, document, "clarity", "script", "ojvbyi3t97");
           `,
             }}
+          />
+
+          {/* Cloudflare Web Analytics (tracks route changes on its own) */}
+          <Script
+            id="cloudflare-web-analytics"
+            type="module"
+            strategy="afterInteractive"
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: CF_BEACON_TOKEN })}
           />
         </>
       )}
