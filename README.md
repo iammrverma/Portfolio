@@ -34,7 +34,7 @@ npm install
 npm run dev
 ```
 
-Analytics (Google Analytics, Microsoft Clarity) only load in production builds.
+Analytics (Google Analytics, Microsoft Clarity, Cloudflare Web Analytics) only load in production builds.
 
 ## Credits
 
