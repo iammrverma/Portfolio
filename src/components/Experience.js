@@ -7,7 +7,7 @@ const Details = ({ position, company, link, time, address, work }) => {
   return (
     <li
       ref={ref}
-      className="my-8 first:mt-0 last:mb-0 w-[60%] mx-auto flex felx-col items-center justify-between
+      className="my-8 first:mt-0 last:mb-0 w-[60%] mx-auto flex items-center justify-between
       md:w-[80%]"
     >
       <LiIcon reference={ref} />
@@ -18,19 +18,26 @@ const Details = ({ position, company, link, time, address, work }) => {
       >
         <h3 className="capitalize font-bold text-2xl sm:text-xl xs:text-lg">
           {position}&nbsp;
-          <a
-            href={link}
-            target="_blank"
-            className="text-primary dark:text-primaryDark capitalize underline underline-offset-2 "
-          >
-            @{company}
-          </a>
+          {link ? (
+            <a
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary dark:text-primaryDark capitalize underline underline-offset-2 "
+            >
+              @{company}
+            </a>
+          ) : (
+            <span className="text-primary dark:text-primaryDark">
+              @{company}
+            </span>
+          )}
         </h3>
 
         <span
           className="capitalize font-medium text-dark/75 dark:text-light/75
         xs:text-sm"
-        >{` ${time} | ${address}`}</span>
+        >{[time, address].filter(Boolean).join(" | ")}</span>
         <p className="font-medium w-full md:text-sm">{work}</p>
       </motion.div>
     </li>

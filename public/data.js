@@ -1,27 +1,59 @@
 export const aboutData = {
   metaDescription:
-    "Welcome to Raj Verma (iammrverma)'s Portfolio! I am a passionate Front-end Developer with a strong focus on designing simple yet effective websites. Explore my diverse projects and works that showcase my skills in React.js, Tailwind CSS, MUI, MongoDB, Nodejs and Figma. I believe in creativity, innovation, and user-centric design. Let's connect and collaborate on exciting projects.",
+    "Raj Verma (iammrverma) is a full stack developer with 2+ years of React and Node.js experience, building lending and HR software for web and mobile.",
 
-  quote: "Passion Fuels Purpose!",
+  quote: "Building The Tools Teams Work In",
 
   bio: [
-    "Hi, I'm Raj Verma digitally known as iammrverma, a web developer and UI/UX designer with a passion for creating beautiful, functional, and user-centered digital experiences. I am always looking for new and innovative ways to bring my clients' visions to life.",
-    "I believe that design is about more than just making things look pretty. It's about solving problems and creating intuitive, enjoyable experiences for users.",
-    "Explore my projects or learn more about me by searching for 'iammrverma' on your favourite browser."
+    "Hi, I'm Raj Verma, known online as iammrverma. I'm a full stack developer with 2+ years of React and Node.js experience, currently at Girdhar Finlease, an RBI-registered lender.",
+    "I work across the whole product: web apps in React and Next.js, mobile apps in React Native, and the Node.js and PostgreSQL services behind them. Most of what I build is used by teams at work, from HR and support to lending.",
+    "Outside work I build my own tools, including Stateful API, a mock backend that remembers the data you send it.",
   ],
 
-  satisfiedClients: 3,
-  projectsCompleted: 4,
-  yearsOfExperience: 0,
+  highlights: [
+    { label: "Currently", value: "Software Developer at Girdhar Finlease" },
+    { label: "Experience", value: "2+ years" },
+    { label: "Focus", value: "Lending and HR software" },
+  ],
+
+  skills: [
+    {
+      group: "Languages",
+      items: ["TypeScript", "JavaScript", "SQL", "HTML", "CSS"],
+    },
+    {
+      group: "Backend",
+      items: ["Node.js", "Express", "PostgreSQL", "REST", "WebSockets", "SSE", "JWT auth", "Zod", "Swagger"],
+    },
+    {
+      group: "Frontend",
+      items: ["React", "Next.js", "TanStack Query/Table", "Zustand", "Tailwind CSS", "shadcn/ui", "MUI"],
+    },
+    {
+      group: "Mobile & cloud",
+      items: ["React Native", "Expo (EAS)", "AWS S3/SES", "Firebase FCM", "Nginx", "Linux"],
+    },
+    {
+      group: "Testing & tools",
+      items: ["Vitest", "Jest", "Playwright", "k6", "GitHub Actions", "Git", "Claude Code"],
+    },
+  ],
 
   workDetails: [
     {
-      position: "Sr. IT Executive",
+      position: "Software Developer",
+      company: "Girdhar Finlease",
+      time: "April 2025 - Present",
+      work: "Full stack development across the company's software: an HR and attendance platform, a lending CRM, customer support chat, a task and release tracker, and its lending websites.",
+    },
+
+    {
+      position: "IT Executive",
       company: "3T Logistics",
       link: "https://3tl.in",
-      time: "June 2024 - March 2025",
+      time: "August 2024 - February 2025",
       address: "Gurugram, Haryana - 122001 India",
-      work: "Built an EMS, several custom solutions and collaborated with the SEO and development team to enhance digital presence.",
+      work: "Built a role-based employee management system for onboarding, payroll, reimbursements and leave, with HR dashboards, using React, Node.js, Express, MongoDB and SQL.",
     },
 
     {
@@ -34,21 +66,90 @@ export const aboutData = {
     },
   ],
 
-  educationDetails: [
+  tools: [
     {
-      type: "Master of Computer Applications",
-      time: "2024 - Present",
-      place: "Amity Online University",
-      info: "Relevant courses include Data Structures and Algorithms, Computer Systems Engineering, and Web Technologies.",
+      name: "ui-refresh",
+      type: "Claude plugin",
+      description:
+        "Restyles an existing app. It rebuilds two or three of your own screens in four different styles, so you can compare them side by side and pick one.",
+      image: {
+        src: "/images/tools/ui-refresh.png",
+        alt: "ui-refresh showing one demo dashboard in four styles side by side",
+        width: 3380,
+        height: 2040,
+      },
+      link: "https://github.com/iammrverma/ui-refresh",
+      linkText: "View on GitHub",
     },
+    {
+      name: "file-previewer",
+      type: "npm package",
+      description:
+        "A React modal for previewing images, video, audio and PDF files.",
+      link: "https://www.npmjs.com/package/@iammrverma/file-previewer",
+      linkText: "View on npm",
+    },
+  ],
 
+  achievements: [
+    {
+      name: "Conference paper",
+      type: "NCFCTSD 2024",
+      description:
+        "Co-authored a research paper with Tannu Priya and presented it at the National Conference on Future Computing Technologies for Sustainable Development. There I met Dr. Nasib Singh Gill, a computer science professor at Maharshi Dayanand University whose textbooks we studied in college.",
+      image: {
+        src: "/images/about/conference.jpg",
+        alt: "Dr. Nasib Singh Gill and Raj Verma at the conference",
+        width: 465,
+        height: 400,
+      },
+      imageBeside: true,
+    },
+    {
+      name: "Three first places",
+      type: "DPG Degree College",
+      description:
+        "Won the college's startup idea competition, then won both the startup pitch and the IT quiz at its Infinity 1 hackathon in March 2024.",
+    },
+  ],
+
+  designWork: [
+    {
+      name: "Business card",
+      type: "Personal branding",
+      description:
+        "I designed my own business card, from the layout and colours to the type.",
+      image: {
+        src: "/images/about/business-card.png",
+        alt: "Front of Raj Verma's purple business card, with his photo, name and iammrverma.com",
+        width: 500,
+        height: 692,
+      },
+      imageBeside: true,
+    },
+  ],
+
+  educationDetails: [
     {
       type: "Bachelor of Computer Applications",
       time: "2021 - 2024",
-      place: "Gurugram, Haryana",
+      place: "Maharshi Dayanand University",
       info: "Relevant courses included Data Structures and Algorithms, Computer Systems Engineering, and Web Technologies.",
     },
   ],
+};
+
+export const featuredProject = {
+  title: "Stateful API",
+  summary:
+    "A mock backend that remembers. Upload an OpenAPI spec and get working endpoints that store what you send them, so you can build the whole frontend before the real API exists.",
+  points: [
+    "Create, read, update and delete real records",
+    "Requests are checked against your own schemas",
+    "Filtering, sorting and pagination included",
+    "Free during the beta, with a demo you can try without signing up",
+  ],
+  link: "https://statefulapi.in",
 };
 
 export const saasData = [

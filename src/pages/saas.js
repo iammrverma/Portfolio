@@ -3,25 +3,23 @@ import AnimatedText from "@/components/AnimatedText";
 import { SaasCard } from "@/components/Card";
 import Layout from "@/components/Layout";
 import { getSaas } from "@/firebase";
-import Head from "next/head";
+import Seo from "@/components/Seo";
 import React from "react";
 
 
 const Saas = ({ data }) => {
   return (
     <>
-      <Head>
-        <title>SaaS By Iammrverma</title>
-        <meta
-          name="description"
-          content="Discover Raj Verma (iammrverma)'s SaaS Projects. Showcasing innovative, scalable, and efficient SaaS solutions designed to streamline workflows and enhance productivity. Explore my expertise in developing high-quality web applications with cutting-edge technologies. Get inspired and see how I can transform your ideas into reality."
-        />
-      </Head>
+      <Seo
+        title="SaaS Products | Raj Verma"
+        description="SaaS products designed and built by Raj Verma (iammrverma), full stack developer."
+        path="/saas"
+      />
       <TransitionEffect />
       <main className="w-full mb-16 flex flex-col items-center justify-center dark:text-light">
         <Layout className="pt-16">
           <AnimatedText
-            text="I Serve Softwares, Don't sell them"
+            text="I Serve Software, I Don't Sell It"
             className="mb-16 lg:!text-7xl sm:mb-8 sm:!text-6xl xs:!text-4xl"
           />
           {data && data.length > 0 && (

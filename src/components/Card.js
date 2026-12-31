@@ -188,10 +188,10 @@ export const SaasCard = ({
 }) => {
   return (
     <Card showShadow className="flex-col">
-      <div className="w-full cursur-pointer overflow-hidden rounded-lg lg:!w-full relative">
+      <div className="w-full overflow-hidden rounded-lg lg:!w-full relative">
         {image && (
           <FramerImage
-            src={image}
+            src={image.replace(/^http:/, "https:")}
             alt={title}
             width={350}
             height={200}
@@ -216,7 +216,7 @@ export const SaasCard = ({
           </Link>
 
           <ButtonFill
-            text={`${isLive ? "Learn More" : "Comming Soon"}`}
+            text={`${isLive ? "Learn More" : "Coming Soon"}`}
             target={link}
             disabled={!isLive}
           />

@@ -8,7 +8,7 @@ const Details = ({ type, time, place, info, grade = "" }) => {
   return (
     <li
       ref={ref}
-      className="my-8 first:mt-0 last:mb-0 w-[60%] mx-auto flex felx-col items-center justify-between md:w-[80%]"
+      className="my-8 first:mt-0 last:mb-0 w-[60%] mx-auto flex items-center justify-between md:w-[80%]"
     >
       <LiIcon reference={ref} />
       <motion.div
@@ -24,7 +24,7 @@ const Details = ({ type, time, place, info, grade = "" }) => {
           className="capitalize font-medium text-dark/75 dark:text-light/75
         xs:text-sm"
         >{` ${time} | ${place}`}</span>
-        <p className="fontt-medium w-full md:text-sm">{info}</p>
+        <p className="font-medium w-full md:text-sm">{info}</p>
       </motion.div>
     </li>
   );

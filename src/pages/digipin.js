@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/components/Seo";
 import { useEffect, useState } from "react";
 import Layout from "@/components/Layout";
 import { getDigiPin } from "digipinjs";
@@ -163,9 +164,11 @@ const digipin = () => {
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://iammrverma.com/digipin" />
+        <meta property="og:image" content={DEFAULT_OG_IMAGE} />
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
         <meta
           name="twitter:title"
           content="Get Your Digipin - Instant Location-based Digital Pin"

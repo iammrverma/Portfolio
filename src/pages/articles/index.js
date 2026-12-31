@@ -6,7 +6,7 @@ import Layout from "@/components/Layout";
 import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import Head from "next/head";
+import Seo from "@/components/Seo";
 
 
 const FramerImage = motion(Image);
@@ -125,13 +125,11 @@ const articles = ({ data }) => {
   const articles = data.filter((article) => !article.isFeatured);
   return (
     <>
-      <Head>
-        <title>Articles By Iammrverma</title>
-        <meta
-          name="description"
-          content={`Read ${data.length} insightful articles on web development, React, Tech, Firebase, and more. Updated regularly with fresh content by iammrverma.`}
-        />
-      </Head>
+      <Seo
+        title="Articles | Raj Verma"
+        description="Articles on web development, React, Firebase and more by Raj Verma (iammrverma)."
+        path="/articles"
+      />
       <TransitionEffect />
       <main className="w-full mb-16 flex flex-col items-center justify-center overflow-hidden dark:text-light">
         <Layout className="pt-16">

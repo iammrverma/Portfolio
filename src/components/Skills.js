@@ -1,57 +1,35 @@
 import React from "react";
-
-import { motion } from "framer-motion";
-
-const Skill = ({ name, x, y }) => {
-  return (
-    <motion.div
-      className="flex items-center justify-center rounded-full font-semibold bg-dark text-light py-3 px-6 shadow-dark cursor-pointer absolute uppercase dark:text-dark dark:bg-light
-      lg:py-2 lg:px-4 md:text-sm md:py-1.5 md:px-3 
-      xs:bg-transparent xs:text-dark xs:dark:bg-transparent
-      xs:tex-dark xs:dark:text-light xs:font-bold"
-      whileHover={{ scale: 1.05 }}
-      initial={{ x: 0, y: 0 }}
-      whileInView={{ x: x, y: y, transition: { duration: 1.5 } }}
-      viewport={{ once: true }}
-    >
-      {name}
-    </motion.div>
-  );
-};
+import { aboutData } from "../../public/data";
 
 const Skills = () => {
   return (
-    <>
-      <h2 className="font-bold text-8xl mt-64 w-full text-center md:text-6xl md:mt-32  ">
+    <section className="mt-64 md:mt-32">
+      <h2 className="font-bold text-8xl mb-32 w-full text-center md:text-6xl xs:text-4xl md:mb-16">
         Skills
       </h2>
-      <div
-        className="w-full h-screen relative flex items-center justify-center rounded-full bg-circularLight dark:bg-circularDark 
-      lg:h-[80vh] sm:h-[60vh] xs:h-[50vh]
-      lg:bg-circularLightLg lg:dark:bg-circularDarkLg
-      md:bg-circularLightMd md:dark:bg-circularDarkMd
-      sm:bg-circularLightSm sm:dark:bg-circularDarkSm"
-      >
-        <motion.div
-          className="flex items-center justify-center rounded-full font-semibold bg-dark text-light p-8 shadow-dark cursor-pointer dark:text-dark dark:bg-light
-          lg:p-6 md:p-4 md:text-sm  xs:text-xs xs:p-2"
-          whileHover={{ scale: 1.05 }}
-        >
-          web
-        </motion.div>
-        <Skill name={"CSS"} x={"-5vw"} y={"-10vw"} />
-        <Skill name={"html"} x={"-25vw"} y={"-2vw"} />
-        <Skill name={"JavaScript"} x={"20vw"} y={"6vw"} />
-        <Skill name={"Reatjs"} x={"0vw"} y={"12vw"} />
-        <Skill name={"Mern"} x={"-20vw"} y={"-15vw"} />
-        <Skill name={"MongoDb"} x={"15vw"} y={"-12vw"} />
-        <Skill name={"Web design"} x={"32vw"} y={"-5vw"} />
-        <Skill name={"figma"} x={"0vw"} y={"-20vw "} />
-        <Skill name={"Nodejs"} x={"-25vw"} y={"18vw"} />
-        <Skill name={"Git"} x={"-15vw"} y={"10vw"} />
-        <Skill name={"tailwind css"} x={"18vw"} y={"18vw "} />
-      </div>
-    </>
+      <dl className="w-[75%] mx-auto lg:w-[90%] md:w-full">
+        {aboutData.skills.map(({ group, items }) => (
+          <div
+            key={group}
+            className="grid grid-cols-4 gap-6 py-6 border-b border-solid border-dark/20 dark:border-light/20 last:border-b-0 md:grid-cols-1 md:gap-3"
+          >
+            <dt className="text-lg font-bold">{group}</dt>
+            <dd className="col-span-3 md:col-span-1">
+              <ul className="flex flex-wrap gap-2">
+                {items.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-lg border border-solid border-dark/50 dark:border-light/50 px-3 py-1 font-medium sm:text-sm"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 };
 

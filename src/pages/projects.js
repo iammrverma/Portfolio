@@ -3,18 +3,17 @@ import AnimatedText from "@/components/AnimatedText";
 import { ProjectCard } from "@/components/Card";
 import Layout from "@/components/Layout";
 import { getProjects } from "@/firebase";
-import Head from "next/head";
+import Seo from "@/components/Seo";
 
 
 const Projects = ({ data }) => {
   return (
     <>
-      <Head>
-        <title>Projects By Iammrverma</title>
-        <meta
-          name="description"
-          content="Explore Raj Verma (iammrverma)'s Portfolio Projects. Each project exemplifies My Web Development Skills, creativity, and dedication to delivering high-quality work. Discover a diverse range of projects, including [React projects, Pure html css js projects, projects with backend, live projects and many more]. Get inspired and see how I can bring your ideas to life." />
-      </Head>
+      <Seo
+        title="Projects | Raj Verma"
+        description="Web development projects by Raj Verma (iammrverma), built with React, Node.js, Express, MongoDB and SQL, with live demos and source code."
+        path="/projects"
+      />
       <TransitionEffect />
       <main className="w-full mb-16 flex flex-col items-center justify-center dark:text-light">
         <Layout className="pt-16">
