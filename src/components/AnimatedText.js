@@ -21,7 +21,7 @@ const singleWord = {
   animate: {
     opacity: 1,
     y: 0,
-    transititon: {
+    transition: {
       duration: 1,
     },
   },

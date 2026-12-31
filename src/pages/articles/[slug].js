@@ -3,6 +3,7 @@ import { getArticle, getArticlesMeta } from "@/firebase";
 import AnimatedText from "@/components/AnimatedText";
 import ReactMarkdown from "react-markdown";
 import Layout from "@/components/Layout";
+import { DEFAULT_OG_IMAGE } from "@/components/Seo";
 import { useRouter } from "next/router";
 import remarkGfm from "remark-gfm";
 import Link from "next/link";
@@ -43,7 +44,7 @@ export default function ArticlePage({ data, meta }) {
         <meta property="og:description" content={meta.description || ""} />
         <meta
           property="og:image"
-          content={meta.imageUrl || "/default-og.png"}
+          content={meta.imageUrl || DEFAULT_OG_IMAGE}
         />
         <meta property="og:type" content="article" />
 
@@ -51,7 +52,7 @@ export default function ArticlePage({ data, meta }) {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={meta.description || ""} />
-        <meta name="twitter:image" content={meta.imageUrl} />
+        <meta name="twitter:image" content={meta.imageUrl || DEFAULT_OG_IMAGE} />
 
         <link
           rel="canonical"
@@ -120,7 +121,7 @@ export default function ArticlePage({ data, meta }) {
             "@type": "BlogPosting",
             headline: meta.title,
             description: meta.description || data.content.slice(0, 160),
-            image: meta.imageUrl,
+            image: meta.imageUrl || DEFAULT_OG_IMAGE,
             datePublished: new Date(data.timestamp).toISOString(),
             author: { "@type": "Person", name: "iammrverma" },
             publisher: {
