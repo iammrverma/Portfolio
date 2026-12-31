@@ -96,7 +96,7 @@ export const aboutData = {
       name: "Conference paper",
       type: "NCFCTSD 2024",
       description:
-        "Co-authored a research paper with Tannu Priya and presented it at the National Conference on Future Computing Technologies for Sustainable Development. There I met Dr. Nasib Singh Gill, a computer science professor at Maharshi Dayanand University whose textbooks we studied in college.",
+        "Co-authored a research paper, “Quantum Computers: Applications, Limitations and Threats”, with Tannu Priya and presented it at the National Conference on Future Computing Technologies for Sustainable Development on 21 March 2024. There I met Dr. Nasib Singh Gill, a computer science professor at Maharshi Dayanand University whose textbooks we studied in college.",
       image: {
         src: "/images/about/conference.jpg",
         alt: "Dr. Nasib Singh Gill and Raj Verma at the conference",
